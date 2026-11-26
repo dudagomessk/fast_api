@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).with_name(".env"))
 
-# Conecta no servidor (ainda sem escolher o banco)
 conexao = mysql.connector.connect(
     host=os.environ["DB_HOST"],
     port=int(os.environ["DB_PORT"]),
@@ -37,7 +36,6 @@ cursor.execute("""
     ) ENGINE=InnoDB
 """)
 
-# Só insere os dados de exemplo se a tabela estiver vazia
 cursor.execute("SELECT COUNT(*) FROM tutores")
 if cursor.fetchone()[0] == 0:
     cursor.execute(

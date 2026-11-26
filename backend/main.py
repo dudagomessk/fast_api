@@ -9,7 +9,6 @@ from database import executar_sql
 
 app = FastAPI(title="API de tutores e pets")
 
-# Permite que o Vue (qualquer porta do localhost) acesse a API
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
